@@ -1,6 +1,4 @@
-// --- Дані для сайту ---
 
-// Список вчених для 10-ї гри
 let scientists = [
     { name: "Albert", surname: "Einstein", born: 1879, dead: 1955, id: 1 },
     { name: "Isaac", surname: "Newton", born: 1643, dead: 1727, id: 2 },
@@ -16,20 +14,19 @@ let scientists = [
     { name: "Hanna", surname: "Hammarström", born: 1829, dead: 1909, id: 12 }
 ];
 
-// Команда для слайдера
+
 let team = [
     { name: 'Олексій', role: 'Програміст', img: 'images/desiner.jpg' },
     { name: 'Марина', role: 'Дизайнер', img: 'images/img5.jpeg' },
     { name: 'Іван', role: 'Менеджер', img: 'images/img6.jpeg' }
 ];
 
-// --- Змінні стану ---
+
 let isDark = false;
 let slideIndex = 0;
 
-// --- Коли сторінка завантажилась ---
 window.onload = function() {
-    // Ініціалізація іконок
+    
     if (window.lucide) {
         window.lucide.createIcons();
     }
@@ -42,7 +39,7 @@ window.onload = function() {
     setupScientistButtons();
 };
 
-// 1. Функція для зміни теми
+
 function setupTheme() {
     const btn = document.getElementById('themeBtn');
     btn.onclick = function() {
@@ -57,7 +54,7 @@ function setupTheme() {
     };
 }
 
-// 2. Вітальне вікно
+
 function setupWelcome() {
     const modal = document.getElementById('helloModal');
     const btn = document.getElementById('nameBtn');
@@ -73,7 +70,7 @@ function setupWelcome() {
     };
 }
 
-// 3. Фільтрація ігор
+
 function filterGames(category) {
     const cards = document.querySelectorAll('.game-card');
     cards.forEach(card => {
@@ -85,10 +82,9 @@ function filterGames(category) {
     });
 }
 
-// --- Логіка ігор ---
 
 function setupGames() {
-    // Високосний рік
+    
     const yearBtn = document.getElementById('yearBtn');
     if (yearBtn) {
         yearBtn.onclick = function() {
@@ -102,7 +98,7 @@ function setupGames() {
         };
     }
 
-    // Вгадай число
+   
     let secret = Math.floor(Math.random() * 10) + 1;
     const guessBtn = document.getElementById('guessBtn');
     if (guessBtn) {
@@ -119,7 +115,7 @@ function setupGames() {
         };
     }
 
-    // Час
+ 
     const timeBtn = document.getElementById('timeBtn');
     if (timeBtn) {
         timeBtn.onclick = function() {
@@ -130,7 +126,6 @@ function setupGames() {
         };
     }
 
-    // Макс число
     const maxBtn = document.getElementById('maxBtn');
     if (maxBtn) {
         maxBtn.onclick = function() {
@@ -143,7 +138,7 @@ function setupGames() {
         };
     }
 
-    // Футбол
+  
     const field = document.getElementById('fbField');
     const ball = document.getElementById('ball');
     if (field && ball) {
@@ -156,11 +151,11 @@ function setupGames() {
         };
     }
 
-    // Динозаврик
+ 
     setupDino();
 }
 
-// Камінь Ножиці Папір
+
 function playRPS(user) {
     const options = ['Камінь', 'Ножиці', 'Папір'];
     const comp = options[Math.floor(Math.random() * 3)];
@@ -175,7 +170,7 @@ function playRPS(user) {
     if (out) out.innerText = "Ти: " + user + " | Комп: " + comp + "\n" + res;
 }
 
-// Калькулятор
+
 function calc(op) {
     let a = Number(document.getElementById('num1').value);
     let b = Number(document.getElementById('num2').value);
@@ -188,7 +183,7 @@ function calc(op) {
     if (out) out.innerText = "Результат: " + res;
 }
 
-// Динозаврик логіка
+
 function setupDino() {
     const dino = document.getElementById('dino');
     const cactus = document.getElementById('cactus');
@@ -231,11 +226,10 @@ function setupDino() {
             score++;
             scoreText.innerText = "Рахунок: " + score;
             
-            // Перевірка зіткнення
+            
             let dinoRect = dino.getBoundingClientRect();
             let cactusRect = cactus.getBoundingClientRect();
             
-            // Спрощена перевірка зіткнення
             if (
                 cactusRect.left < dinoRect.right && 
                 cactusRect.right > dinoRect.left && 
@@ -253,7 +247,7 @@ function setupDino() {
     };
 }
 
-// --- Слайдер ---
+
 function updateSlider() {
     document.getElementById('slideImg').src = team[slideIndex].img;
     document.getElementById('slideName').innerText = team[slideIndex].name;
@@ -271,7 +265,6 @@ document.getElementById('prevSlide').onclick = function() {
     updateSlider();
 };
 
-// --- Вчені ---
 function renderScientists() {
     const grid = document.getElementById('scientistsGrid');
     grid.innerHTML = '';
@@ -305,57 +298,54 @@ function showOutput(data) {
 }
 
 function setupScientistButtons() {
-    // 1. Вчені які народилися в 19 ст.
+    
     document.getElementById('btn19th').onclick = () => {
         const res = scientists.filter(s => s.born >= 1800 && s.born < 1900);
         showOutput(res);
     };
 
-    // 2. Знайти рік народження Albert Einstein
+    
     document.getElementById('btnEinstein').onclick = () => {
         const s = scientists.find(s => s.surname === "Einstein");
         showOutput(`Albert Einstein народився у ${s.born} році`);
     };
 
-    // 3. Відсортувати вчених за алфавітом
     document.getElementById('btnAlphabet').onclick = () => {
         const res = [...scientists].sort((a, b) => a.surname.localeCompare(b.surname));
         showOutput(res);
     };
 
-    // 4. Знайти вчених, прізвища яких починаються на літеру "C"
+  
     document.getElementById('btnLetterC').onclick = () => {
         const res = scientists.filter(s => s.surname.startsWith('C'));
         showOutput(res);
     };
 
-    // 5. Відсортувати вчених за кількістю прожитих років
     document.getElementById('btnYearsLived').onclick = () => {
         const res = [...scientists].sort((a, b) => (b.dead - b.born) - (a.dead - a.born));
         showOutput(res.map(s => `${s.surname}: ${s.dead - s.born} років`));
     };
 
-    // 6. Видалити всіх вчених, ім'я яких починається на "A"
+  
     document.getElementById('btnDeleteA').onclick = () => {
         scientists = scientists.filter(s => !s.name.startsWith('A'));
         renderScientists();
         showOutput('Вчених на літеру "A" видалено');
     };
 
-    // 7. Знайти вченого, який народився найпізніше
     document.getElementById('btnLatestBorn').onclick = () => {
         const s = scientists.reduce((prev, curr) => prev.born > curr.born ? prev : curr);
         showOutput(`Найпізніше народився: ${s.name} ${s.surname} (${s.born} рік)`);
     };
 
-    // 8. Знайти вченого, який прожив найдовше і найменше
+    
     document.getElementById('btnLongestShortest').onclick = () => {
         const longest = scientists.reduce((prev, curr) => (prev.dead - prev.born) > (curr.dead - curr.born) ? prev : curr);
         const shortest = scientists.reduce((prev, curr) => (prev.dead - prev.born) < (curr.dead - curr.born) ? prev : curr);
         showOutput(`Найдовше прожив: ${longest.surname} (${longest.dead - longest.born} р.)\nНайменше прожив: ${shortest.surname} (${shortest.dead - shortest.born} р.)`);
     };
 
-    // 9. Знайти вчених, в яких співпадають перші літери імені і прізвища
+ 
     document.getElementById('btnMatchingLetters').onclick = () => {
         const res = scientists.filter(s => s.name[0] === s.surname[0]);
         showOutput(res);
